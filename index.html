@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ゆか＆ひろこのわちゃわちゃ会 申し込み</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FFF7E8;
+--bg2:#FFF0F3;
+--card:#FFFFFF;
+--card-soft:#FFF9F0;
+--ink:#4A2E35;
+--ink-soft:#7A5A60;
+--pink:#E85D8A;
+--pink-deep:#D63D73;
+--pink-light:#FFD9E6;
+--pink-pale:#FFF0F5;
+--gold:#C9962E;
+--gold-light:#F5D67A;
+--gold-pale:#FFF3C9;
+--line:#F3C6D3;
+--line-soft:#F7E3C8;
+--input-bg:#FFFDF8;
+--input-line:#E8B8C6;
+--error:#C62828;
+--error-bg:#FFF1F1;
+--success:#2E7D4F;
+--shadow:0 10px 30px rgba(214,61,115,.12), 0 2px 8px rgba(201,150,46,.10);
+--radius:22px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#2B1E24;
+--bg2:#332027;
+--card:#3A2931;
+--card-soft:#42303A;
+--ink:#FFF0F3;
+--ink-soft:#E8C4CE;
+--pink:#FF8FB3;
+--pink-deep:#FFB3C9;
+--pink-light:#5A3544;
+--pink-pale:#4A2E3A;
+--gold:#E8C766;
+--gold-light:#F5D67A;
+--gold-pale:#4A3D1F;
+--line:#6B4453;
+--line-soft:#5A4632;
+--input-bg:#2E2128;
+--input-line:#7A5563;
+--error:#FF9A9A;
+--error-bg:#4A2528;
+--success:#8FE3B0;
+--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:"M PLUS Rounded 1c", system-ui, -apple-system, "Hiragino Maru Gothic ProN", sans-serif;
+color:var(--ink);
+background:
+radial-gradient(600px 300px at 10% -5%, rgba(255,182,213,.45), transparent 60%),
+radial-gradient(700px 320px at 95% 0%, rgba(245,214,122,.35), transparent 60%),
+linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+min-height:100vh;
+padding:0 16px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+line-height:1.7;
+}
+.wrap{max-width:640px;margin:0 auto}
+/* ---------- Hero ---------- */
+.hero{
+position:relative;
+text-align:center;
+padding:34px 18px 8px;
+overflow:hidden;
+}
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkles svg{position:absolute;opacity:.9}
+.s1{top:14px;left:6%;width:22px}
+.s2{top:8px;right:8%;width:16px}
+.s3{top:74px;left:2%;width:14px}
+.s4{top:64px;right:3%;width:20px}
+.s5{bottom:6px;left:14%;width:12px}
+.s6{bottom:10px;right:16%;width:14px}
+@media (prefers-reduced-motion: no-preference){
+.sparkles svg{animation:twinkle 2.8s ease-in-out infinite}
+.s2{animation-delay:.5s}.s3{animation-delay:1s}.s4{animation-delay:1.4s}.s5{animation-delay:.8s}.s6{animation-delay:1.8s}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:.55}50%{transform:scale(1.25) rotate(12deg);opacity:1}}
+}
+.host-badge{
+display:inline-block;
+background:linear-gradient(135deg, var(--pink), var(--pink-deep));
+color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;
+padding:6px 18px;border-radius:999px;
+box-shadow:0 4px 14px rgba(214,61,115,.35);
+}
+h1{
+font-family:"Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif;
+font-weight:900;
+font-size:clamp(26px, 7vw, 36px);
+line-height:1.35;
+margin:14px 0 6px;
+letter-spacing:.02em;
+}
+h1.accent{
+background:linear-gradient(120deg, var(--pink-deep), var(--gold));
+-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+margin:0 auto;max-width:480px;
+color:var(--ink-soft);font-size:15px;font-weight:500;
+}
+.hero-sub strong{color:var(--pink-deep)}
+.divider{
+display:flex;align-items:center;gap:10px;justify-content:center;margin:18px auto 4px;max-width:320px;
+}
+.divider::before,.divider::after{content:"";height:2px;flex:1;border-radius:2px;background:linear-gradient(90deg, transparent, var(--gold-light), transparent)}
+.divider span{color:var(--gold);font-size:14px;letter-spacing:.4em}
+/* ---------- Cards ---------- */
+.card{
+background:var(--card);
+border:2px solid var(--line-soft);
+border-radius:var(--radius);
+box-shadow:var(--shadow);
+padding:22px 20px;
+margin-top:18px;
+position:relative;
+}
+.card::before{
+content:"";position:absolute;top:0;left:24px;right:24px;height:4px;border-radius:0 0 6px 6px;
+background:linear-gradient(90deg, var(--pink-light), var(--gold-light), var(--pink-light));
+}
+.card-title{
+display:flex;align-items:center;gap:10px;
+font-family:"Zen Maru Gothic", sans-serif;font-weight:900;font-size:19px;margin:2px 0 14px;
+}
+.card-title.dot{
+width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+display:grid;place-items:center;
+background:linear-gradient(135deg, var(--pink-pale), var(--gold-pale));
+border:1.5px solid var(--line);
+font-size:16px;
+}
+/* info list */
+.info-list{display:grid;gap:12px}
+.info-row{
+display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;
+background:var(--card-soft);
+border:1.5px dashed var(--line);
+border-radius:16px;padding:12px 14px;
+}
+.info-label{
+font-weight:800;font-size:13px;color:var(--pink-deep);
+background:var(--pink-pale);border-radius:999px;text-align:center;padding:4px 6px;margin-top:2px;
+white-space:nowrap;
+}
+.info-value{font-size:15px;font-weight:500}
+.info-value.big{font-size:16px;font-weight:800}
+.info-value small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px}
+.date-chips{display:grid;gap:8px;margin-top:4px}
+.date-chip{
+background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;
+}
+.date-chip b{color:var(--pink-deep)}
+.notice{
+margin-top:14px;background:var(--gold-pale);border:1.5px solid var(--gold-light);
+border-radius:16px;padding:12px 14px;font-size:14px;font-weight:500;
+}
+.notice b{color:var(--gold)}
+/* ---------- Form ---------- */
+.field{margin-top:18px}
+.field:first-of-type{margin-top:6px}
+label.f-label,.f-label{
+display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+font-weight:800;font-size:15px;margin-bottom:8px;
+}
+.req{
+font-size:11px;font-weight:800;color:#fff;background:var(--pink-deep);
+border-radius:999px;padding:2px 10px;letter-spacing:.05em;
+}
+.opt{
+font-size:11px;font-weight:800;color:var(--gold);background:var(--gold-pale);
+border:1px solid var(--gold-light);border-radius:999px;padding:2px 10px;
+}
+.hint{font-size:13px;color:var(--ink-soft);margin:6px 2px 0;font-weight:500}
+input[type="text"], textarea{
+width:100%;
+font:inherit;font-size:16px;font-weight:500;color:var(--ink);
+background:var(--input-bg);
+border:2px solid var(--input-line);
+border-radius:16px;
+padding:14px 16px;
+min-height:52px;
+outline:none;
+transition:border-color.15s, box-shadow.15s;
+-webkit-appearance:none;appearance:none;
+}
+textarea{min-height:84px;resize:vertical}
+input[type="text"]:focus, textarea:focus{
+border-color:var(--pink);
+box-shadow:0 0 0 4px rgba(232,93,138,.18);
+}
+input.invalid,.choices.invalid{border-color:var(--error)}
+input.invalid{box-shadow:0 0 0 4px rgba(198,40,40,.12)}
+.error-msg{
+display:none;margin-top:6px;font-size:13px;font-weight:700;color:var(--error);
+background:var(--error-bg);border-radius:10px;padding:8px 12px;
+}
+.error-msg.show{display:block}
+/* date choices */
+.choices{display:grid;gap:10px;border:2px solid transparent;border-radius:18px;padding:2px}
+.choice{display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--input-bg);border:2px solid var(--input-line);border-radius:16px;padding:14px 16px;min-height:56px;font-weight:700;font-size:15px;transition:all .15s}
+.choice:has(input:checked){border-color:var(--pink);background:var(--pink-pale);box-shadow:0 0 0 4px rgba(232,93,138,.15)}
+.choice:has(input:focus-visible){outline:3px solid var(--gold-light);outline-offset:2px}
+.choice input[type="radio"]{width:26px;height:26px;min-height:26px;flex:0 0 26px;margin:0;accent-color:var(--pink-deep);cursor:pointer;opacity:1}
+.choice small{display:block;font-weight:500;color:var(--ink-soft);font-size:13px}
+.choice-both{border-style:dashed}
+.choice-both:has(input:checked){border-style:solid}
+/* buttons */
+.btn{
+display:flex;align-items:center;justify-content:center;gap:10px;
+width:100%;border:none;cursor:pointer;
+font:inherit;font-weight:800;font-size:17px;
+border-radius:999px;padding:16px 20px;min-height:58px;
+transition:transform.12s, box-shadow.12s, opacity.12s;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+color:#fff;
+background:linear-gradient(135deg, #F2739F 0%, var(--pink-deep) 55%, #B8860B 160%);
+box-shadow:0 8px 22px rgba(214,61,115,.35);
+margin-top:24px;
+}
+.btn-gold{
+color:#5C4300;
+background:linear-gradient(135deg, #FFE9A8, var(--gold-light) 60%, #E8C766);
+box-shadow:0 8px 20px rgba(201,150,46,.30);
+}
+@media (prefers-color-scheme: dark){
+.btn-gold{color:#2E2100}
+}
+/* result */
+#resultCard{display:none}
+#resultCard.show{display:block}
+.result-text{
+white-space:pre-wrap;word-break:break-word;
+background:var(--card-soft);
+border:2px dashed var(--pink);
+border-radius:16px;padding:16px;
+font-size:15px;font-weight:500;line-height:1.8;
+user-select:all;
+}
+.send-guide{
+margin-top:14px;text-align:center;font-weight:800;font-size:15px;color:var(--pink-deep);
+background:var(--pink-pale);border-radius:14px;padding:12px;
+}
+.copied{
+display:none;margin-top:10px;text-align:center;font-weight:800;color:var(--success);font-size:14px;
+}
+.copied.show{display:block}
+.footer-note{
+text-align:center;color:var(--ink-soft);font-size:13px;margin-top:22px;font-weight:500;
+}
+.footer-note.heart{color:var(--pink)}
+button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div class="sparkles" aria-hidden="true">
+<svg class="s1" viewBox="0 0 24 24" fill="#E8B84B"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<svg class="s2" viewBox="0 0 24 24" fill="#E85D8A"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<svg class="s3" viewBox="0 0 24 24" fill="#E85D8A"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<svg class="s4" viewBox="0 0 24 24" fill="#E8B84B"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<svg class="s5" viewBox="0 0 24 24" fill="#F0A6C0"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+<svg class="s6" viewBox="0 0 24 24" fill="#F0A6C0"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+</div>
+<span class="host-badge">ホスト：ゆか ＆ ひろこ</span>
+<h1>ゆか＆ひろこの<br><span class="accent">「わちゃわちゃ会」</span><br>参加申し込み</h1>
+<p class="hero-sub">なんと！セミナーではないタイミングに、ゆかさんが岡山に来てくださることになりました。<br>みんなと楽しく過ごしたい <strong>そんな想い</strong>で開催します。</p>
+<div class="divider" aria-hidden="true"><span>✦ ✦ ✦</span></div>
+<p class="hero-sub">キャナウェイの話がメインにはなりますが、お仕事の話でも、プライベートの話でも、どんなお話をしても大丈夫。みんなで楽しく過ごす時間です。ぜひ気軽に遊びに来てください。</p>
+</header>
+
+<!-- Event details -->
+<section class="card" aria-label="イベント概要">
+<h2 class="card-title"><span class="dot" aria-hidden="true">🎀</span>イベントのご案内</h2>
+<div class="info-list">
+<div class="info-row">
+<span class="info-label">日時</span>
+<div class="info-value">
+<div class="date-chips">
+<div class="date-chip"><b>① 2027年1月18日（月）</b><br>15:00 〜 20:00</div>
+<div class="date-chip"><b>② 2027年1月19日（火）</b><br>11:00 〜 15:00</div>
+</div>
+<small>※ご都合のよい日にお越しください（両日参加も大歓迎です）</small>
+</div>
+</div>
+<div class="info-row">
+<span class="info-label">場所</span>
+<div class="info-value"><span class="big">レンタルスペースGOODLUCK</span><small>岡山市中区国府市場331-3</small></div>
+</div>
+<div class="info-row">
+<span class="info-label">参加費</span>
+<div class="info-value"><span class="big">1,000円</span></div>
+</div>
+<div class="info-row">
+<span class="info-label">持ち物</span>
+<div class="info-value">スリッパ、飲み物、食べ物は<strong>各自でご持参ください</strong></div>
+</div>
+<div class="info-row">
+<span class="info-label">参加対象</span>
+<div class="info-value"><strong>2027年1月15日までに</strong>キャナウェイの会員登録をされている方<small>※会員の方限定の会です。それ以降に登録された方・新規の方のご参加はご遠慮ください</small></div>
+</div>
+</div>
+<div class="notice">笑顔いっぱいの時間をご一緒しましょう。<b>下のフォーム</b>からお申し込みください。</div>
+</section>
+
+<!-- Form -->
+<section class="card" aria-label="申し込みフォーム">
+<h2 class="card-title"><span class="dot" aria-hidden="true">💌</span>申し込みフォーム</h2>
+<form id="applyForm" novalidate>
+<div class="field">
+<label class="f-label" for="name">お名前 <span class="req">必須</span></label>
+<input type="text" id="name" name="name" autocomplete="name" placeholder="例：神吉 弘子" />
+<p class="error-msg" id="err-name" role="alert">お名前を入力してください。</p>
+</div>
+
+<div class="field">
+<label class="f-label" for="memberId">会員ID <span class="req">必須</span></label>
+<input type="text" id="memberId" name="memberId" inputmode="numeric" autocomplete="off" placeholder="例：21○○○○○○" maxlength="10" />
+<p class="hint">キャナウェイの会員ID（<strong>21から始まる8桁</strong>の数字）を入力してください。</p>
+<p class="error-msg" id="err-memberId" role="alert">会員IDは「21から始まる8桁の数字」で入力してください。</p>
+</div>
+
+<div class="field">
+<span class="f-label" id="dateLabel">参加希望日 <span class="req">必須</span></span>
+<div class="choices" id="dateChoices" role="radiogroup" aria-labelledby="dateLabel">
+<label class="choice">
+<input type="radio" name="date" value="①1月18日（月）" />
+<span>① 1月18日（月）<small>15:00 〜 20:00</small></span>
+</label>
+<label class="choice">
+<input type="radio" name="date" value="②1月19日（火）" />
+<span>② 1月19日（火）<small>11:00 〜 15:00</small></span>
+</label>
+<label class="choice choice-both">
+<input type="radio" name="date" value="両日" />
+<span>両日参加<small>1月18日（月）＆ 1月19日（火）</small></span>
+</label>
+</div>
+<p class="error-msg" id="err-date" role="alert">参加希望日を選んでください。</p>
+</div>
+
+<div class="field">
+<label class="f-label" for="comment">ひとこと <span class="opt">任意</span></label>
+<textarea id="comment" name="comment" placeholder="聞いてみたいこと、楽しみにしていることなど、お気軽にどうぞ"></textarea>
+</div>
+
+<button type="submit" class="btn btn-primary">✨ 申し込み文を作る ✨</button>
+</form>
+</section>
+
+<!-- Result -->
+<section class="card" id="resultCard" aria-label="申し込み文">
+<h2 class="card-title"><span class="dot" aria-hidden="true">🌸</span>申し込み文ができました</h2>
+<div class="result-text" id="resultText"></div>
+<button type="button" class="btn btn-gold" id="copyBtn" style="margin-top:16px">📋 申し込み文をコピーする</button>
+<p class="copied" id="copiedMsg">コピーしました ✓</p>
+<p class="send-guide">この文をコピーして、LINEで神吉弘子に送ってください</p>
+</section>
+
+<p class="footer-note">ゆか＆ひろこの「わちゃわちゃ会」<br><span class="heart">♥</span> みなさまのお越しをお待ちしています <span class="heart">♥</span></p>
+</div>
+
+<script>
+(function(){
+var form = document.getElementById('applyForm');
+var nameInput = document.getElementById('name');
+var idInput = document.getElementById('memberId');
+var commentInput = document.getElementById('comment');
+var choices = document.getElementById('dateChoices');
+var errName = document.getElementById('err-name');
+var errId = document.getElementById('err-memberId');
+var errDate = document.getElementById('err-date');
+var resultCard = document.getElementById('resultCard');
+var resultText = document.getElementById('resultText');
+var copyBtn = document.getElementById('copyBtn');
+var copiedMsg = document.getElementById('copiedMsg');
+
+function setErr(input, errEl, bad){
+if(bad){ errEl.classList.add('show'); if(input) input.classList.add('invalid');}
+else { errEl.classList.remove('show'); if(input) input.classList.remove('invalid');}
+return!bad;
+}
+function validateName(){
+return setErr(nameInput, errName, nameInput.value.trim() === '');
+}
+function validateId(){
+var v = idInput.value.trim().replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);});
+idInput.value = v;
+var ok = /^21\d{6}$/.test(v);
+return setErr(idInput, errId,!ok);
+}
+function validateDate(){
+var checked = form.querySelector('input[name="date"]:checked');
+var bad =!checked;
+if(bad){ errDate.classList.add('show'); choices.classList.add('invalid');}
+else { errDate.classList.remove('show'); choices.classList.remove('invalid');}
+return!bad;
+}
+nameInput.addEventListener('input', function(){ if(nameInput.value.trim()!=='') setErr(nameInput, errName, false);});
+idInput.addEventListener('input', function(){ errId.classList.remove('show'); idInput.classList.remove('invalid');});
+choices.addEventListener('change', function(){ errDate.classList.remove('show'); choices.classList.remove('invalid');});
+
+form.addEventListener('submit', function(e){
+e.preventDefault();
+var okName = validateName();
+var okId = validateId();
+var okDate = validateDate();
+if(!okName){ nameInput.focus(); nameInput.scrollIntoView({behavior:'smooth', block:'center'}); return;}
+if(!okId){ idInput.focus(); idInput.scrollIntoView({behavior:'smooth', block:'center'}); return;}
+if(!okDate){ choices.scrollIntoView({behavior:'smooth', block:'center'}); return;}
+
+var dateVal = form.querySelector('input[name="date"]:checked').value;
+var lines = [];
+lines.push('【わちゃわちゃ会 参加申し込み】');
+lines.push('お名前：' + nameInput.value.trim());
+lines.push('会員ID：' + idInput.value.trim());
+lines.push('参加希望日：' + dateVal);
+var c = commentInput.value.trim();
+if(c){ lines.push('ひとこと：' + c);}
+resultText.textContent = lines.join('\n');
+copiedMsg.classList.remove('show');
+copyBtn.textContent = '📋 申し込み文をコピーする';
+resultCard.classList.add('show');
+setTimeout(function(){ resultCard.scrollIntoView({behavior:'smooth', block:'start'});}, 60);
+});
+
+copyBtn.addEventListener('click', function(){
+var text = resultText.textContent;
+function done(){
+copiedMsg.classList.add('show');
+copyBtn.textContent = '✓ コピーしました';
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else { fallback();}
+function fallback(){
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); done();} catch(err){}
+document.body.removeChild(ta);
+}
+});
+})();
+</script>
+</body>
+</html>
