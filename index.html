@@ -207,6 +207,25 @@ input[type="text"]:focus, textarea:focus{
 border-color:var(--pink);
 box-shadow:0 0 0 4px rgba(232,93,138,.18);
 }
+select{
+width:100%;
+font:inherit;font-size:16px;font-weight:500;color:var(--ink);
+background-color:var(--input-bg);
+background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23D63D73' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:right 16px center;
+border:2px solid var(--input-line);border-radius:16px;
+padding:14px 44px 14px 16px;min-height:52px;outline:none;
+-webkit-appearance:none;appearance:none;cursor:pointer;
+transition:border-color.15s, box-shadow.15s;
+}
+select:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(232,93,138,.18)}
+select.invalid{border-color:var(--error);box-shadow:0 0 0 4px rgba(198,40,40,.12)}
+.arrival-placeholder{
+border:2px dashed var(--input-line);border-radius:16px;padding:14px 16px;
+color:var(--ink-soft);font-size:14px;font-weight:700;background:var(--card-soft);text-align:center;
+}
+.arrival-both{display:grid;gap:14px}
+.arrival-sub{display:block;font-weight:800;font-size:13px;color:var(--pink-deep);margin-bottom:6px}
 input.invalid,.choices.invalid{border-color:var(--error)}
 input.invalid{box-shadow:0 0 0 4px rgba(198,40,40,.12)}
 .error-msg{
@@ -362,6 +381,34 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 </div>
 
 <div class="field">
+<span class="f-label" id="arrivalLabel">到着予定時間 <span class="req">必須</span></span>
+<p class="hint" style="margin:0 2px 8px">だいたい何時頃に来られるか教えてください。</p>
+<div id="arrivalPlaceholder" class="arrival-placeholder">まず参加希望日を選んでください</div>
+<div id="arrivalSingleWrap" style="display:none">
+<select id="arrivalSingle" aria-labelledby="arrivalLabel">
+<option value="">選んでください</option>
+</select>
+</div>
+<div id="arrivalBothWrap" style="display:none">
+<div class="arrival-both">
+<div>
+<span class="arrival-sub">1日目（1月18日・月）</span>
+<select id="arrivalDay1" aria-label="1日目の到着予定時間">
+<option value="">選んでください</option>
+</select>
+</div>
+<div>
+<span class="arrival-sub">2日目（1月19日・火）</span>
+<select id="arrivalDay2" aria-label="2日目の到着予定時間">
+<option value="">選んでください</option>
+</select>
+</div>
+</div>
+</div>
+<p class="error-msg" id="err-arrival" role="alert">到着予定時間を選んでください。</p>
+</div>
+
+<div class="field">
 <label class="f-label" for="comment">ひとこと <span class="opt">任意</span></label>
 <textarea id="comment" name="comment" placeholder="聞いてみたいこと、楽しみにしていることなど、お気軽にどうぞ"></textarea>
 </div>
@@ -392,6 +439,16 @@ var choices = document.getElementById('dateChoices');
 var errName = document.getElementById('err-name');
 var errId = document.getElementById('err-memberId');
 var errDate = document.getElementById('err-date');
+var arrivalPlaceholder = document.getElementById('arrivalPlaceholder');
+var arrivalSingleWrap = document.getElementById('arrivalSingleWrap');
+var arrivalBothWrap = document.getElementById('arrivalBothWrap');
+var arrivalSingle = document.getElementById('arrivalSingle');
+var arrivalDay1 = document.getElementById('arrivalDay1');
+var arrivalDay2 = document.getElementById('arrivalDay2');
+var errArrival = document.getElementById('err-arrival');
+var TIMES_DAY1 = ['15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30'];
+var TIMES_DAY2 = ['11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30'];
+var arrivalMode = '';
 var resultCard = document.getElementById('resultCard');
 var resultText = document.getElementById('resultText');
 var copyBtn = document.getElementById('copyBtn');
@@ -418,6 +475,81 @@ if(bad){ errDate.classList.add('show'); choices.classList.add('invalid');}
 else { errDate.classList.remove('show'); choices.classList.remove('invalid');}
 return!bad;
 }
+function fillSelect(sel, times){
+sel.innerHTML = '';
+var ph = document.createElement('option');
+ph.value = ''; ph.textContent = '選んでください'; ph.disabled = true; ph.selected = true;
+sel.appendChild(ph);
+times.forEach(function(t){
+var o = document.createElement('option');
+o.value = t + '頃'; o.textContent = t + '頃';
+sel.appendChild(o);
+});
+var u = document.createElement('option');
+u.value = 'まだ未定'; u.textContent = 'まだ未定';
+sel.appendChild(u);
+}
+function currentMode(){
+var checked = form.querySelector('input[name="date"]:checked');
+if(!checked) return '';
+if(checked.value === '両日') return 'both';
+if(checked.value.indexOf('①') === 0) return 'day1';
+return 'day2';
+}
+function updateArrival(){
+var mode = currentMode();
+if(mode === arrivalMode) return;
+arrivalMode = mode;
+errArrival.classList.remove('show');
+[arrivalSingle, arrivalDay1, arrivalDay2].forEach(function(s){ s.classList.remove('invalid'); });
+if(mode === 'day1' || mode === 'day2'){
+fillSelect(arrivalSingle, mode === 'day1' ? TIMES_DAY1 : TIMES_DAY2);
+arrivalPlaceholder.style.display = 'none';
+arrivalSingleWrap.style.display = 'block';
+arrivalBothWrap.style.display = 'none';
+} else if(mode === 'both'){
+fillSelect(arrivalDay1, TIMES_DAY1);
+fillSelect(arrivalDay2, TIMES_DAY2);
+arrivalPlaceholder.style.display = 'none';
+arrivalSingleWrap.style.display = 'none';
+arrivalBothWrap.style.display = 'block';
+} else {
+arrivalPlaceholder.style.display = 'block';
+arrivalSingleWrap.style.display = 'none';
+arrivalBothWrap.style.display = 'none';
+}
+}
+function markArrival(sel, bad){
+if(bad){ sel.classList.add('invalid'); } else { sel.classList.remove('invalid'); }
+}
+function validateArrival(){
+var mode = currentMode();
+var bad = false;
+if(mode === 'day1' || mode === 'day2'){
+bad = !arrivalSingle.value;
+markArrival(arrivalSingle, bad);
+} else if(mode === 'both'){
+var b1 = !arrivalDay1.value, b2 = !arrivalDay2.value;
+markArrival(arrivalDay1, b1);
+markArrival(arrivalDay2, b2);
+bad = b1 || b2;
+} else { bad = true; }
+if(bad){ errArrival.classList.add('show'); } else { errArrival.classList.remove('show'); }
+return !bad;
+}
+function arrivalText(){
+if(currentMode() === 'both') return '1日目 ' + arrivalDay1.value + '・2日目 ' + arrivalDay2.value;
+return arrivalSingle.value;
+}
+choices.addEventListener('change', updateArrival);
+[arrivalSingle, arrivalDay1, arrivalDay2].forEach(function(s){
+s.addEventListener('change', function(){
+s.classList.remove('invalid');
+var mode = currentMode();
+var complete = (mode === 'both') ? (arrivalDay1.value !== '' && arrivalDay2.value !== '') : (arrivalSingle.value !== '');
+if(complete) errArrival.classList.remove('show');
+});
+});
 nameInput.addEventListener('input', function(){ if(nameInput.value.trim()!=='') setErr(nameInput, errName, false);});
 idInput.addEventListener('input', function(){ errId.classList.remove('show'); idInput.classList.remove('invalid');});
 choices.addEventListener('change', function(){ errDate.classList.remove('show'); choices.classList.remove('invalid');});
@@ -427,9 +559,16 @@ e.preventDefault();
 var okName = validateName();
 var okId = validateId();
 var okDate = validateDate();
+var okArrival = validateArrival();
 if(!okName){ nameInput.focus(); nameInput.scrollIntoView({behavior:'smooth', block:'center'}); return;}
 if(!okId){ idInput.focus(); idInput.scrollIntoView({behavior:'smooth', block:'center'}); return;}
 if(!okDate){ choices.scrollIntoView({behavior:'smooth', block:'center'}); return;}
+if(!okArrival){
+var target = (arrivalMode === 'both') ? (arrivalDay1.value ? arrivalDay2 : arrivalDay1) : arrivalSingle;
+target.focus();
+target.scrollIntoView({behavior:'smooth', block:'center'});
+return;
+}
 
 var dateVal = form.querySelector('input[name="date"]:checked').value;
 var lines = [];
@@ -437,6 +576,7 @@ lines.push('【わちゃわちゃ会 参加申し込み】');
 lines.push('お名前：' + nameInput.value.trim());
 lines.push('会員ID：' + idInput.value.trim());
 lines.push('参加希望日：' + dateVal);
+lines.push('到着予定時間：' + arrivalText());
 var c = commentInput.value.trim();
 if(c){ lines.push('ひとこと：' + c);}
 resultText.textContent = lines.join('\n');
