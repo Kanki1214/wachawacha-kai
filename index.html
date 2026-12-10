@@ -567,19 +567,10 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 </div>
 <p class="error-msg" id="err-companion" role="alert">一緒に来られる方がいるかどうかを選んでください。</p>
 <div id="companionCountWrap" style="display:none;margin-top:12px">
-<label class="f-label" for="companionCount" style="font-size:14px">一緒に来られる方の人数 <span class="req">必須</span></label>
-<select id="companionCount">
-<option value="">選んでください</option>
-<option value="1人">1人</option>
-<option value="2人">2人</option>
-<option value="3人">3人</option>
-<option value="4人">4人</option>
-<option value="5人">5人</option>
-<option value="6人">6人</option>
-<option value="7人">7人</option>
-<option value="8人">8人</option>
-</select>
-<p class="error-msg" id="err-companionCount" role="alert">一緒に来られる方の人数を選んでください。</p>
+<label class="f-label" for="companionNames" style="font-size:14px">一緒に来られる方のお名前 <span class="req">必須</span></label>
+<textarea id="companionNames" placeholder="例：山田 花子&#10;（複数の場合は、1人ずつ改行して書いてください）"></textarea>
+<p class="hint">一緒に来られる方のお名前をお書きください。複数いらっしゃる場合は、1人ずつ改行して書いてください。</p>
+<p class="error-msg" id="err-companionCount" role="alert">一緒に来られる方のお名前を入力してください。</p>
 </div>
 </div>
 
@@ -642,7 +633,7 @@ var TIMES_DAY2 = ['11:00','11:30','12:00','12:30','13:00','13:30','14:00'];
 var stayMode = '';
 var companionChoices = document.getElementById('companionChoices');
 var companionCountWrap = document.getElementById('companionCountWrap');
-var companionCount = document.getElementById('companionCount');
+var companionNames = document.getElementById('companionNames');
 var errCompanion = document.getElementById('err-companion');
 var errCompanionCount = document.getElementById('err-companionCount');
 var carCount = document.getElementById('carCount');
@@ -778,17 +769,17 @@ var bad = !v;
 if(bad){ errCompanion.classList.add('show'); companionChoices.classList.add('invalid'); }
 else { errCompanion.classList.remove('show'); companionChoices.classList.remove('invalid'); }
 if(v === 'いる'){
-var bc = !companionCount.value;
-markSel(companionCount, bc);
+var bc = companionNames.value.trim() === '';
+if(bc){ companionNames.classList.add('invalid'); } else { companionNames.classList.remove('invalid'); }
 if(bc){ errCompanionCount.classList.add('show'); } else { errCompanionCount.classList.remove('show'); }
 return !bad && !bc;
 }
 errCompanionCount.classList.remove('show');
-companionCount.classList.remove('invalid');
+companionNames.classList.remove('invalid');
 return !bad;
 }
 function companionText(){
-if(companionValue() === 'いる') return 'いる（' + companionCount.value + '）';
+if(companionValue() === 'いる') return 'いる（' + companionNames.value.trim().replace(/\n+/g, '、') + '）';
 return 'いない';
 }
 function validateCar(){
@@ -808,9 +799,9 @@ if(stayPairComplete()) errStay.classList.remove('show');
 });
 });
 companionChoices.addEventListener('change', updateCompanion);
-companionCount.addEventListener('change', function(){
-companionCount.classList.remove('invalid');
-if(companionCount.value) errCompanionCount.classList.remove('show');
+companionNames.addEventListener('input', function(){
+companionNames.classList.remove('invalid');
+if(companionNames.value.trim() !== '') errCompanionCount.classList.remove('show');
 });
 carCount.addEventListener('change', function(){
 carCount.classList.remove('invalid');
@@ -840,7 +831,7 @@ target.scrollIntoView({behavior:'smooth', block:'center'});
 return;
 }
 if(!okCompanion){
-var cTarget = companionValue() === 'いる' ? companionCount : companionChoices;
+var cTarget = companionValue() === 'いる' ? companionNames : companionChoices;
 cTarget.scrollIntoView({behavior:'smooth', block:'center'});
 return;
 }
