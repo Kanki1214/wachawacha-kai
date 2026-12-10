@@ -196,24 +196,6 @@ border-radius:18px;border:2.5px solid var(--line);
 box-shadow:0 10px 24px rgba(214,61,115,.16);
 background:#000;
 }
-.chosu-bubble{
-position:relative;width:100%;
-background:var(--card);border:2px solid var(--pink);
-border-radius:18px;padding:12px 16px;
-font-weight:700;font-size:15px;line-height:1.85;color:var(--ink);
-box-shadow:0 6px 16px rgba(214,61,115,.14);
-text-align:center;
-}
-.chosu-bubble::before{
-content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:22px;height:14px;
-background:var(--pink);
-clip-path:polygon(0 100%,100% 100%,50% 0);
-}
-.chosu-bubble::after{
-content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:16px;height:11px;
-background:var(--card);
-clip-path:polygon(0 100%,100% 100%,50% 0);
-}
 /* ---------- Cards ---------- */
 .card{
 background:var(--card);
@@ -471,7 +453,6 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 <p class="hero-sub" style="margin-top:10px">みんなで楽しく過ごす時間です♫</p>
 <div class="chosu-row">
 <video class="chosu-video" src="assets/wachawacha-chosu-v2.mp4" controls playsinline preload="auto" width="480" height="320" aria-label="キャラクター「ちょす」の動画"></video>
-<div class="chosu-bubble">かいいんさん　だけの　とくべつなじかんです<br>ぜひきがるにあそびにきてください</div>
 </div>
 </header>
 
