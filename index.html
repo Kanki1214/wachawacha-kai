@@ -232,12 +232,14 @@ border-radius:16px;padding:12px 14px;
 .info-list .info-row:nth-child(3){--row-bg:#FFF7DA;--lbl-bg:#FCE9A8;--lbl-ink:#8A6200}
 .info-list .info-row:nth-child(4){--row-bg:#E4F9EF;--lbl-bg:#C4F0DA;--lbl-ink:#0B6B4A}
 .info-list .info-row:nth-child(5){--row-bg:#F1EBFF;--lbl-bg:#DED1FF;--lbl-ink:#54389F}
+.info-list .info-row:nth-child(6){--row-bg:#FFF1E4;--lbl-bg:#FFDDBE;--lbl-ink:#9A4E00}
 @media (prefers-color-scheme: dark){
 .info-list .info-row:nth-child(1){--row-bg:#452A35;--lbl-bg:#5C3547;--lbl-ink:#FFB3C9}
 .info-list .info-row:nth-child(2){--row-bg:#22384A;--lbl-bg:#2C4A61;--lbl-ink:#A5DCF7}
 .info-list .info-row:nth-child(3){--row-bg:#453A1E;--lbl-bg:#5C4D28;--lbl-ink:#F5D67A}
 .info-list .info-row:nth-child(4){--row-bg:#22402F;--lbl-bg:#2E5741;--lbl-ink:#9FE8C4}
 .info-list .info-row:nth-child(5){--row-bg:#372C52;--lbl-bg:#4A3D6E;--lbl-ink:#D3C2FF}
+.info-list .info-row:nth-child(6){--row-bg:#453322;--lbl-bg:#5C452B;--lbl-ink:#FFC98A}
 }
 .info-label{
 font-weight:800;font-size:13px;color:var(--lbl-ink, var(--pink-deep));
@@ -316,6 +318,10 @@ border:2px dashed var(--input-line);border-radius:16px;padding:14px 16px;
 color:var(--ink-soft);font-size:14px;font-weight:700;background:var(--card-soft);text-align:center;
 }
 .arrival-both{display:grid;gap:14px}
+.stay-range{display:flex;align-items:center;gap:8px}
+.stay-range select{flex:1;min-width:0;width:auto}
+.stay-tilde{font-weight:800;color:var(--pink-deep);flex:0 0 auto}
+.stay-day + .stay-day{margin-top:14px}
 .arrival-sub{display:block;font-weight:800;font-size:13px;color:var(--pink-deep);margin-bottom:6px}
 input.invalid,.choices.invalid{border-color:var(--error)}
 input.invalid{box-shadow:0 0 0 4px rgba(198,40,40,.12)}
@@ -448,6 +454,10 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 <div class="info-value"><span class="big">レンタルスペースGOODLUCK</span><small>岡山市中区国府市場331-3</small></div>
 </div>
 <div class="info-row">
+<span class="info-label">駐車場</span>
+<div class="info-value"><span class="big">6台まで</span><small>両日ともに、駐車場が埋まり次第、募集を終了します。乗り合わせが可能な方は、ぜひご一緒にどうぞ。</small></div>
+</div>
+<div class="info-row">
 <span class="info-label">参加費</span>
 <div class="info-value"><span class="big">1,000円</span></div>
 </div>
@@ -500,31 +510,90 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 </div>
 
 <div class="field">
-<span class="f-label" id="arrivalLabel">到着予定時間 <span class="req">必須</span></span>
-<p class="hint" style="margin:0 2px 8px">だいたい何時頃に来られるか教えてください。</p>
-<div id="arrivalPlaceholder" class="arrival-placeholder">まず参加希望日を選んでください</div>
-<div id="arrivalSingleWrap" style="display:none">
-<select id="arrivalSingle" aria-labelledby="arrivalLabel">
+<span class="f-label" id="stayLabel">参加予定時間 <span class="req">必須</span></span>
+<p class="hint" style="margin:0 2px 8px">何時から何時まで参加されるか教えてください。</p>
+<div id="stayPlaceholder" class="arrival-placeholder">まず参加希望日を選んでください</div>
+<div id="staySingleWrap" style="display:none">
+<div class="stay-range">
+<select id="stayStart" aria-label="参加開始時間">
+<option value="">選んでください</option>
+</select>
+<span class="stay-tilde" aria-hidden="true">〜</span>
+<select id="stayEnd" aria-label="参加終了時間">
 <option value="">選んでください</option>
 </select>
 </div>
-<div id="arrivalBothWrap" style="display:none">
-<div class="arrival-both">
-<div>
+</div>
+<div id="stayBothWrap" style="display:none">
+<div class="stay-day">
 <span class="arrival-sub">1日目（1月18日・月）</span>
-<select id="arrivalDay1" aria-label="1日目の到着予定時間">
+<div class="stay-range">
+<select id="stayStart1" aria-label="1日目の参加開始時間">
+<option value="">選んでください</option>
+</select>
+<span class="stay-tilde" aria-hidden="true">〜</span>
+<select id="stayEnd1" aria-label="1日目の参加終了時間">
 <option value="">選んでください</option>
 </select>
 </div>
-<div>
+</div>
+<div class="stay-day">
 <span class="arrival-sub">2日目（1月19日・火）</span>
-<select id="arrivalDay2" aria-label="2日目の到着予定時間">
+<div class="stay-range">
+<select id="stayStart2" aria-label="2日目の参加開始時間">
+<option value="">選んでください</option>
+</select>
+<span class="stay-tilde" aria-hidden="true">〜</span>
+<select id="stayEnd2" aria-label="2日目の参加終了時間">
 <option value="">選んでください</option>
 </select>
 </div>
 </div>
 </div>
-<p class="error-msg" id="err-arrival" role="alert">到着予定時間を選んでください。</p>
+<p class="error-msg" id="err-stay" role="alert">参加予定時間（開始と終了）を選んでください。</p>
+</div>
+
+<div class="field">
+<span class="f-label" id="companionLabel">一緒に来られる方はいらっしゃいますか？ <span class="req">必須</span></span>
+<div class="choices" id="companionChoices" role="radiogroup" aria-labelledby="companionLabel">
+<label class="choice">
+<input type="radio" name="companion" value="いる" />
+<span>いる</span>
+</label>
+<label class="choice">
+<input type="radio" name="companion" value="いない" />
+<span>いない<small>お一人で参加します</small></span>
+</label>
+</div>
+<p class="error-msg" id="err-companion" role="alert">一緒に来られる方がいるかどうかを選んでください。</p>
+<div id="companionCountWrap" style="display:none;margin-top:12px">
+<label class="f-label" for="companionCount" style="font-size:14px">一緒に来られる方の人数 <span class="req">必須</span></label>
+<select id="companionCount">
+<option value="">選んでください</option>
+<option value="1人">1人</option>
+<option value="2人">2人</option>
+<option value="3人">3人</option>
+<option value="4人">4人</option>
+<option value="5人">5人</option>
+<option value="6人">6人</option>
+<option value="7人">7人</option>
+<option value="8人">8人</option>
+</select>
+<p class="error-msg" id="err-companionCount" role="alert">一緒に来られる方の人数を選んでください。</p>
+</div>
+</div>
+
+<div class="field">
+<label class="f-label" for="carCount">お車は何台ですか？ <span class="req">必須</span></label>
+<select id="carCount">
+<option value="">選んでください</option>
+<option value="0台">0台（電車・徒歩など、車以外で来ます）</option>
+<option value="1台">1台</option>
+<option value="2台">2台</option>
+<option value="3台">3台</option>
+</select>
+<p class="hint">駐車場は<strong>6台まで</strong>です。乗り合わせができる方は、ぜひご一緒にどうぞ。</p>
+<p class="error-msg" id="err-car" role="alert">お車の台数を選んでください。</p>
 </div>
 
 <div class="field">
@@ -558,16 +627,26 @@ var choices = document.getElementById('dateChoices');
 var errName = document.getElementById('err-name');
 var errId = document.getElementById('err-memberId');
 var errDate = document.getElementById('err-date');
-var arrivalPlaceholder = document.getElementById('arrivalPlaceholder');
-var arrivalSingleWrap = document.getElementById('arrivalSingleWrap');
-var arrivalBothWrap = document.getElementById('arrivalBothWrap');
-var arrivalSingle = document.getElementById('arrivalSingle');
-var arrivalDay1 = document.getElementById('arrivalDay1');
-var arrivalDay2 = document.getElementById('arrivalDay2');
-var errArrival = document.getElementById('err-arrival');
-var TIMES_DAY1 = ['15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
-var TIMES_DAY2 = ['11:00','11:30','12:00','12:30','13:00'];
-var arrivalMode = '';
+var stayPlaceholder = document.getElementById('stayPlaceholder');
+var staySingleWrap = document.getElementById('staySingleWrap');
+var stayBothWrap = document.getElementById('stayBothWrap');
+var stayStart = document.getElementById('stayStart');
+var stayEnd = document.getElementById('stayEnd');
+var stayStart1 = document.getElementById('stayStart1');
+var stayEnd1 = document.getElementById('stayEnd1');
+var stayStart2 = document.getElementById('stayStart2');
+var stayEnd2 = document.getElementById('stayEnd2');
+var errStay = document.getElementById('err-stay');
+var TIMES_DAY1 = ['15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'];
+var TIMES_DAY2 = ['11:00','11:30','12:00','12:30','13:00','13:30','14:00'];
+var stayMode = '';
+var companionChoices = document.getElementById('companionChoices');
+var companionCountWrap = document.getElementById('companionCountWrap');
+var companionCount = document.getElementById('companionCount');
+var errCompanion = document.getElementById('err-companion');
+var errCompanionCount = document.getElementById('err-companionCount');
+var carCount = document.getElementById('carCount');
+var errCar = document.getElementById('err-car');
 var resultCard = document.getElementById('resultCard');
 var resultText = document.getElementById('resultText');
 var copyBtn = document.getElementById('copyBtn');
@@ -594,19 +673,31 @@ if(bad){ errDate.classList.add('show'); choices.classList.add('invalid');}
 else { errDate.classList.remove('show'); choices.classList.remove('invalid');}
 return!bad;
 }
-function fillSelect(sel, times){
+function fillOptions(sel, options){
+var prev = sel.value;
 sel.innerHTML = '';
 var ph = document.createElement('option');
 ph.value = ''; ph.textContent = '選んでください'; ph.disabled = true; ph.selected = true;
 sel.appendChild(ph);
-times.forEach(function(t){
+options.forEach(function(t){
 var o = document.createElement('option');
-o.value = t + '頃'; o.textContent = t + '頃';
+o.value = t; o.textContent = t;
 sel.appendChild(o);
 });
-var u = document.createElement('option');
-u.value = 'まだ未定'; u.textContent = 'まだ未定';
-sel.appendChild(u);
+if(prev && options.indexOf(prev) !== -1){ sel.value = prev; }
+}
+function startOptions(times){ return times.slice(0, times.length - 1); }
+function endOptions(times, startVal){
+var idx = times.indexOf(startVal);
+if(idx === -1) return times.slice(1);
+return times.slice(idx + 1);
+}
+function setupRange(startSel, endSel, times){
+fillOptions(startSel, startOptions(times));
+fillOptions(endSel, endOptions(times, ''));
+}
+function syncEnd(startSel, endSel, times){
+fillOptions(endSel, endOptions(times, startSel.value));
 }
 function currentMode(){
 var checked = form.querySelector('input[name="date"]:checked');
@@ -615,59 +706,115 @@ if(checked.value === '両日') return 'both';
 if(checked.value.indexOf('①') === 0) return 'day1';
 return 'day2';
 }
-function updateArrival(){
-var mode = currentMode();
-if(mode === arrivalMode) return;
-arrivalMode = mode;
-errArrival.classList.remove('show');
-[arrivalSingle, arrivalDay1, arrivalDay2].forEach(function(s){ s.classList.remove('invalid'); });
-if(mode === 'day1' || mode === 'day2'){
-fillSelect(arrivalSingle, mode === 'day1' ? TIMES_DAY1 : TIMES_DAY2);
-arrivalPlaceholder.style.display = 'none';
-arrivalSingleWrap.style.display = 'block';
-arrivalBothWrap.style.display = 'none';
-} else if(mode === 'both'){
-fillSelect(arrivalDay1, TIMES_DAY1);
-fillSelect(arrivalDay2, TIMES_DAY2);
-arrivalPlaceholder.style.display = 'none';
-arrivalSingleWrap.style.display = 'none';
-arrivalBothWrap.style.display = 'block';
-} else {
-arrivalPlaceholder.style.display = 'block';
-arrivalSingleWrap.style.display = 'none';
-arrivalBothWrap.style.display = 'none';
-}
-}
-function markArrival(sel, bad){
+function markSel(sel, bad){
 if(bad){ sel.classList.add('invalid'); } else { sel.classList.remove('invalid'); }
 }
-function validateArrival(){
+function updateStay(){
 var mode = currentMode();
-var bad = false;
+if(mode === stayMode) return;
+stayMode = mode;
+errStay.classList.remove('show');
+[stayStart, stayEnd, stayStart1, stayEnd1, stayStart2, stayEnd2].forEach(function(s){ s.classList.remove('invalid'); });
 if(mode === 'day1' || mode === 'day2'){
-bad = !arrivalSingle.value;
-markArrival(arrivalSingle, bad);
+setupRange(stayStart, stayEnd, mode === 'day1' ? TIMES_DAY1 : TIMES_DAY2);
+stayPlaceholder.style.display = 'none';
+staySingleWrap.style.display = 'block';
+stayBothWrap.style.display = 'none';
 } else if(mode === 'both'){
-var b1 = !arrivalDay1.value, b2 = !arrivalDay2.value;
-markArrival(arrivalDay1, b1);
-markArrival(arrivalDay2, b2);
+setupRange(stayStart1, stayEnd1, TIMES_DAY1);
+setupRange(stayStart2, stayEnd2, TIMES_DAY2);
+stayPlaceholder.style.display = 'none';
+staySingleWrap.style.display = 'none';
+stayBothWrap.style.display = 'block';
+} else {
+stayPlaceholder.style.display = 'block';
+staySingleWrap.style.display = 'none';
+stayBothWrap.style.display = 'none';
+}
+}
+function checkPair(s, e){
+var bs = !s.value, be = !e.value;
+markSel(s, bs); markSel(e, be);
+return bs || be;
+}
+function validateStay(){
+var mode = currentMode();
+var bad;
+if(mode === 'day1' || mode === 'day2'){
+bad = checkPair(stayStart, stayEnd);
+} else if(mode === 'both'){
+var b1 = checkPair(stayStart1, stayEnd1);
+var b2 = checkPair(stayStart2, stayEnd2);
 bad = b1 || b2;
 } else { bad = true; }
-if(bad){ errArrival.classList.add('show'); } else { errArrival.classList.remove('show'); }
+if(bad){ errStay.classList.add('show'); } else { errStay.classList.remove('show'); }
 return !bad;
 }
-function arrivalText(){
-if(currentMode() === 'both') return '1日目 ' + arrivalDay1.value + '・2日目 ' + arrivalDay2.value;
-return arrivalSingle.value;
+function stayText(){
+if(currentMode() === 'both') return '1日目 ' + stayStart1.value + '〜' + stayEnd1.value + '・2日目 ' + stayStart2.value + '〜' + stayEnd2.value;
+return stayStart.value + '〜' + stayEnd.value;
 }
-choices.addEventListener('change', updateArrival);
-[arrivalSingle, arrivalDay1, arrivalDay2].forEach(function(s){
+function stayPairComplete(){
+var mode = currentMode();
+if(mode === 'both') return !!(stayStart1.value && stayEnd1.value && stayStart2.value && stayEnd2.value);
+if(mode === 'day1' || mode === 'day2') return !!(stayStart.value && stayEnd.value);
+return false;
+}
+function companionValue(){
+var c = form.querySelector('input[name="companion"]:checked');
+return c ? c.value : '';
+}
+function updateCompanion(){
+var show = companionValue() === 'いる';
+companionCountWrap.style.display = show ? 'block' : 'none';
+if(companionValue()){
+errCompanion.classList.remove('show');
+companionChoices.classList.remove('invalid');
+}
+}
+function validateCompanion(){
+var v = companionValue();
+var bad = !v;
+if(bad){ errCompanion.classList.add('show'); companionChoices.classList.add('invalid'); }
+else { errCompanion.classList.remove('show'); companionChoices.classList.remove('invalid'); }
+if(v === 'いる'){
+var bc = !companionCount.value;
+markSel(companionCount, bc);
+if(bc){ errCompanionCount.classList.add('show'); } else { errCompanionCount.classList.remove('show'); }
+return !bad && !bc;
+}
+errCompanionCount.classList.remove('show');
+companionCount.classList.remove('invalid');
+return !bad;
+}
+function companionText(){
+if(companionValue() === 'いる') return 'いる（' + companionCount.value + '）';
+return 'いない';
+}
+function validateCar(){
+var bad = !carCount.value;
+markSel(carCount, bad);
+if(bad){ errCar.classList.add('show'); } else { errCar.classList.remove('show'); }
+return !bad;
+}
+choices.addEventListener('change', updateStay);
+stayStart.addEventListener('change', function(){ syncEnd(stayStart, stayEnd, currentMode() === 'day2' ? TIMES_DAY2 : TIMES_DAY1); });
+stayStart1.addEventListener('change', function(){ syncEnd(stayStart1, stayEnd1, TIMES_DAY1); });
+stayStart2.addEventListener('change', function(){ syncEnd(stayStart2, stayEnd2, TIMES_DAY2); });
+[stayStart, stayEnd, stayStart1, stayEnd1, stayStart2, stayEnd2].forEach(function(s){
 s.addEventListener('change', function(){
 s.classList.remove('invalid');
-var mode = currentMode();
-var complete = (mode === 'both') ? (arrivalDay1.value !== '' && arrivalDay2.value !== '') : (arrivalSingle.value !== '');
-if(complete) errArrival.classList.remove('show');
+if(stayPairComplete()) errStay.classList.remove('show');
 });
+});
+companionChoices.addEventListener('change', updateCompanion);
+companionCount.addEventListener('change', function(){
+companionCount.classList.remove('invalid');
+if(companionCount.value) errCompanionCount.classList.remove('show');
+});
+carCount.addEventListener('change', function(){
+carCount.classList.remove('invalid');
+if(carCount.value) errCar.classList.remove('show');
 });
 nameInput.addEventListener('input', function(){ if(nameInput.value.trim()!=='') setErr(nameInput, errName, false);});
 idInput.addEventListener('input', function(){ errId.classList.remove('show'); idInput.classList.remove('invalid');});
@@ -678,16 +825,26 @@ e.preventDefault();
 var okName = validateName();
 var okId = validateId();
 var okDate = validateDate();
-var okArrival = validateArrival();
+var okStay = validateStay();
+var okCompanion = validateCompanion();
+var okCar = validateCar();
 if(!okName){ nameInput.focus(); nameInput.scrollIntoView({behavior:'smooth', block:'center'}); return;}
 if(!okId){ idInput.focus(); idInput.scrollIntoView({behavior:'smooth', block:'center'}); return;}
 if(!okDate){ choices.scrollIntoView({behavior:'smooth', block:'center'}); return;}
-if(!okArrival){
-var target = (arrivalMode === 'both') ? (arrivalDay1.value ? arrivalDay2 : arrivalDay1) : arrivalSingle;
+if(!okStay){
+var stayTargets = (stayMode === 'both') ? [stayStart1, stayEnd1, stayStart2, stayEnd2] : [stayStart, stayEnd];
+var target = stayTargets[0];
+for(var i = 0; i < stayTargets.length; i++){ if(!stayTargets[i].value){ target = stayTargets[i]; break; } }
 target.focus();
 target.scrollIntoView({behavior:'smooth', block:'center'});
 return;
 }
+if(!okCompanion){
+var cTarget = companionValue() === 'いる' ? companionCount : companionChoices;
+cTarget.scrollIntoView({behavior:'smooth', block:'center'});
+return;
+}
+if(!okCar){ carCount.focus(); carCount.scrollIntoView({behavior:'smooth', block:'center'}); return;}
 
 var dateVal = form.querySelector('input[name="date"]:checked').value;
 var lines = [];
@@ -695,7 +852,9 @@ lines.push('【わちゃわちゃ会 参加申し込み】');
 lines.push('お名前：' + nameInput.value.trim());
 lines.push('会員ID：' + idInput.value.trim());
 lines.push('参加希望日：' + dateVal);
-lines.push('到着予定時間：' + arrivalText());
+lines.push('参加予定時間：' + stayText());
+lines.push('同行者：' + companionText());
+lines.push('お車：' + carCount.value);
 var c = commentInput.value.trim();
 if(c){ lines.push('ひとこと：' + c);}
 resultText.textContent = lines.join('\n');
