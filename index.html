@@ -437,8 +437,8 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 <span class="info-label">日時</span>
 <div class="info-value">
 <div class="date-chips">
-<div class="date-chip"><b>① 2027年1月18日（月）</b><br>15:00 〜 20:00<br><small>最終受付 19:00</small></div>
-<div class="date-chip"><b>② 2027年1月19日（火）</b><br>11:00 〜 15:00<br><small>最終受付 14:00</small></div>
+<div class="date-chip"><b>① 2027年1月18日（月）</b><br>15:00 〜 19:00<br><small>最終受付 18:00</small></div>
+<div class="date-chip"><b>② 2027年1月19日（火）</b><br>11:00 〜 14:00<br><small>最終受付 13:00</small></div>
 </div>
 <small>※ご都合のよい日にお越しください（両日参加も大歓迎です）</small>
 </div>
@@ -485,11 +485,11 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 <div class="choices" id="dateChoices" role="radiogroup" aria-labelledby="dateLabel">
 <label class="choice">
 <input type="radio" name="date" value="①1月18日（月）" />
-<span>① 1月18日（月）<small>15:00 〜 20:00</small></span>
+<span>① 1月18日（月）<small>15:00 〜 19:00</small></span>
 </label>
 <label class="choice">
 <input type="radio" name="date" value="②1月19日（火）" />
-<span>② 1月19日（火）<small>11:00 〜 15:00</small></span>
+<span>② 1月19日（火）<small>11:00 〜 14:00</small></span>
 </label>
 <label class="choice choice-both">
 <input type="radio" name="date" value="両日" />
@@ -565,8 +565,8 @@ var arrivalSingle = document.getElementById('arrivalSingle');
 var arrivalDay1 = document.getElementById('arrivalDay1');
 var arrivalDay2 = document.getElementById('arrivalDay2');
 var errArrival = document.getElementById('err-arrival');
-var TIMES_DAY1 = ['15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'];
-var TIMES_DAY2 = ['11:00','11:30','12:00','12:30','13:00','13:30','14:00'];
+var TIMES_DAY1 = ['15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
+var TIMES_DAY2 = ['11:00','11:30','12:00','12:30','13:00'];
 var arrivalMode = '';
 var resultCard = document.getElementById('resultCard');
 var resultText = document.getElementById('resultText');
