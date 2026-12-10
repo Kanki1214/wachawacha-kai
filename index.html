@@ -187,34 +187,32 @@ display:flex;align-items:center;gap:10px;justify-content:center;margin:18px auto
 .divider span{color:var(--gold);font-size:14px;letter-spacing:.4em}
 /* ---------- Chosu ---------- */
 .chosu-row{
-display:flex;align-items:flex-end;gap:4px;
+display:flex;flex-direction:column;align-items:center;gap:16px;
 max-width:460px;margin:22px auto 4px;padding:0 2px;
 }
-.chosu-img{
-width:106px;flex:0 0 106px;height:auto;
-filter:drop-shadow(0 4px 8px rgba(74,46,53,.18));
-}
-@media (prefers-reduced-motion: no-preference){
-.chosu-img{animation:chosuBob 3.4s ease-in-out infinite alternate}
-@keyframes chosuBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.chosu-video{
+width:100%;max-width:400px;height:auto;display:block;
+border-radius:18px;border:2.5px solid var(--line);
+box-shadow:0 10px 24px rgba(214,61,115,.16);
+background:#000;
 }
 .chosu-bubble{
-position:relative;flex:1;min-width:0;
+position:relative;width:100%;
 background:var(--card);border:2px solid var(--pink);
-border-radius:18px;padding:12px 16px;margin-bottom:30px;
+border-radius:18px;padding:12px 16px;
 font-weight:700;font-size:15px;line-height:1.85;color:var(--ink);
 box-shadow:0 6px 16px rgba(214,61,115,.14);
-text-align:left;
+text-align:center;
 }
 .chosu-bubble::before{
-content:"";position:absolute;left:-13px;bottom:22px;width:14px;height:22px;
+content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:22px;height:14px;
 background:var(--pink);
-clip-path:polygon(100% 0,100% 100%,0 50%);
+clip-path:polygon(0 100%,100% 100%,50% 0);
 }
 .chosu-bubble::after{
-content:"";position:absolute;left:-9px;bottom:24.5px;width:11px;height:17px;
+content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:16px;height:11px;
 background:var(--card);
-clip-path:polygon(100% 0,100% 100%,0 50%);
+clip-path:polygon(0 100%,100% 100%,50% 0);
 }
 /* ---------- Cards ---------- */
 .card{
@@ -470,9 +468,9 @@ button, [role="button"], select, summary, input:not([type="checkbox"],[type="rad
 <p class="hero-sub" style="margin-top:10px">ホストは、<strong>ゆか＆ひろこ</strong>です☺️</p>
 <div class="divider" aria-hidden="true"><span>✦ ✦ ✦</span></div>
 <p class="hero-sub">キャナウェイの話がメインにはなると思いますが、どんなお話をしても大丈夫。</p>
-<p class="hero-sub" style="margin-top:10px">みんなで楽しく過ごす時間です♫<br>会員さんだけの特別な時間です✨<br>ぜひ気軽に遊びに来てください💓</p>
+<p class="hero-sub" style="margin-top:10px">みんなで楽しく過ごす時間です♫</p>
 <div class="chosu-row">
-<img class="chosu-img" src="assets/chosu.png" alt="キャラクター「ちょす」" width="578" height="747">
+<video class="chosu-video" src="assets/wachawacha-chosu.mp4" controls playsinline preload="auto" width="480" height="320" aria-label="キャラクター「ちょす」の動画"></video>
 <div class="chosu-bubble">かいいんさん　だけの　とくべつなじかんです<br>ぜひきがるにあそびにきてください</div>
 </div>
 </header>
